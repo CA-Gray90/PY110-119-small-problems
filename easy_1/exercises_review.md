@@ -43,4 +43,18 @@ Convert string to Num *easy*
     - LS solution was ALOT simpler
     - Was on the right track to use a dictionary to perform conversions
 
+# 9 
+Convert string to signed number *easy*
+    - Once I had figured out the previous exercise, it wasn't too hard to modify
+    - Probably felt like an easy-medium difficulty for me
 
+# 10
+Convert Number to String *easy*
+    - Followed a similar algorithm to previous exercises to complete this one
+    - LS Solution was a little different, I was stuck on using a dict for my conversions, whereas they used a list.
+    - Easy - medium difficulty
+
+# 11
+Convert number to signed string *easy*
+    - Relatively easy, straight forward. 
+    - Made a few errors as I tested my code but quick to resolve and figure out
