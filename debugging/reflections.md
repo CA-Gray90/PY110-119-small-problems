@@ -37,3 +37,5 @@ be arbitrary.
 - Does iterating through a set guarantee you only see each member once?
 
 ## List Deduplication
+- Quite easy, but had to rewrite most of the code.
+- Used a set to check for 'seen' values and then another list to place unique values in
