@@ -21,4 +21,28 @@ fashion
 - could produce a comprehension single line as a final refactored version
 - think 'building' up strings when needing to do complex string modifications
 
+## - How long are you?
+- Fairly easy
+- 2nd attempt
+- calling .split() on an empty string returns an empty list
+- used a helper function but not so necessary as it was so simple, but good practice
+to think about helper functions
 
+## - List element manipulation
+- fairly easy
+- 2nd attempt
+- Used zip() which produces a list of tuples containing a single element from each
+iterable passed to it as argument.
+- Using zip allows us to group together the corresponding elements
+
+## - Sum of sums
+- fairly straightforwad
+- the difference between my solution and LS is optimization and efficiency. 
+- My solution creates an interim list of leading subsequences which can increase compute time dramatically
+- LS solution uses a running total which iterates through list only once and doesnt create any interim lists
+- LS solution gets and adds appropriate values as needed
+- My solution is very literal and reads easier
+- Came up with second solution which was similar to LS solution and more efficient than first solution
+- How can I avoid doing recalculations that I have already done? sum() starts from scratch everytime I call it
+
+## - Sum of Digits

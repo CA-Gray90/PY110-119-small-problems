@@ -4,7 +4,7 @@ Write a function that calculates and returns the index of the first Fibonacci
 number that has the number of digits specified by the argument.
 
 I:
-- Integer representing a number of digits, i.e. 2 = '11' or any 2 digit number
+- Integer representing a number of digits, i.e. 2 = any 2 digit number
 
 O:
 - An integer representing the index of the first fib num that has that specified num
@@ -65,18 +65,46 @@ p: Get divisor from arg num
 1. append num - 1 '0's to a '1'
 2. convert the result to an int and return it
 '''
+
+# def fibonacci(n):
+#     if n <= 2:
+#         return 1
+
+#     lookup[n] = fibonacci(n - 1) + lookup[n - 2]
+
+#     return lookup[n]
+
+import sys
+
 def fibonacci(n):
-    if n <= 2:
+    if n == 1 or n == 2:
         return 1
+    
+    a, b = 1, 1
 
-    lookup[n] = fibonacci(n - 1) + lookup[n - 2]
+    for _ in range(3, n + 1):
+        fib_num = a + b 
+        a = b
+        b = fib_num
+    
+    return fib_num
 
+def initialize_lookup_to_12():
+    return {num : fibonacci(num) for num in range(1, 13)}
+
+def fibonacci_with_lookup(n, lookup):
+    if n in lookup:
+        return lookup[n]
+
+    lookup[n] = lookup[n - 1] + lookup[n - 2]
     return lookup[n]
 
 def get_tens_denominator(n):
     return int(f'{"1".ljust(n, '0')}')
 
 def find_fibonacci_index_by_length(digits):
+    sys.set_int_max_str_digits(50_000)
+
     if digits == 2:
         return 7
 
@@ -84,17 +112,40 @@ def find_fibonacci_index_by_length(digits):
     index = 12
 
     while True:
-        fib_num = fibonacci(index) # 13 -> 233
-        if 10 > (fib_num // denom) >= 1: # 233 // 1000 = 0 -> False
+        fib_num = fibonacci_with_lookup(index, lookup)
+        if 10 > (fib_num // denom) >= 1:
             return index
-        index += 1 # index = 14
+        index += 1
 
-lookup = {
-    1 : 1,
-    2 : 1
-}
+# lookup = initialize_lookup_to_12()
 
-# print(get_tens_denominator(3))
+def find_fibonacci_index_by_length(n):
+    sys.set_int_max_str_digits(50_000)
+    previous, current = 1, 1
+    fib_num = 0
+    counter = 2
+
+    while len(str(fib_num)) < n:
+        fib_num = previous + current
+        previous = current
+        current = fib_num
+        counter += 1
+
+    return counter
+
+# Tuple unpacking for simultaneous assignment
+
+def find_fibonacci_index_by_length(n):
+    sys.set_int_max_str_digits(50_000)
+    previous, current = 1, 1
+    counter = 2
+
+    while len(str(current)) < n:
+        previous, current = current, previous + current
+        counter += 1
+
+    return counter
+
 # All of these examples should print True
 # The first 12 fibonacci numbers are: 1 1 2 3 5 8 13 21 34 55 89 144
 print(find_fibonacci_index_by_length(2) == 7)
@@ -105,4 +156,4 @@ print(find_fibonacci_index_by_length(100) == 476)
 print(find_fibonacci_index_by_length(1000) == 4782)
 
 # Next example might take a little while on older systems
-# print(find_fibonacci_index_by_length(10000) == 47847)
+print(find_fibonacci_index_by_length(10000) == 47847)

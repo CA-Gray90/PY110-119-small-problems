@@ -68,3 +68,13 @@ and there is no need to continue to search
 - A difficult concept to grasp, havn't fully grasped recursion and memoization. 
 - Memoization is where you store computed data in a lookup for future reference so that it won't have to be calculated
 from scratch again
+
+## Fibonacci number location:
+- Medium difficulty
+
+- Had issues with recursion depth and other errors when trying to incorporate my previous functions
+- Created a solution that used a lot of helepr functions and a look up table (memoization) but ultimately a simpler solution was
+necessary. But it was a working solution
+- Final solution I arrived at was with help from looking at the LS solution and LSBot hints
+- Sometimes I need to think if there is a more straightforward way to approach a problem rather than thinking in terms of
+how many helper functions I can use
